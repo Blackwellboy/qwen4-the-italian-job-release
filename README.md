@@ -1,4 +1,4 @@
-![Blackwellboy · The Italian Job · ALDRISE Engine V8.1 · Qwen4-35B-A3B on DGX Spark](./assets/italian-job.png?v=aldrise81)
+![Blackwellboy · The Italian Job · ALDRISE Engine V8.1 · Qwen4-35B-A3B on DGX Spark](https://raw.githubusercontent.com/Blackwellboy/qwen4-the-italian-job-release/11fe9342e4b997178a8afbe8868836b63f65774c/assets/italian-job.png)
 
 # The Italian Job · V8.1 K4
 
