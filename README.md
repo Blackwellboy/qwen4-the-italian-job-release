@@ -2,9 +2,11 @@
 
 **Qwen4-35B-A3B · Swift + Spellbreaker · one NVIDIA DGX Spark**
 
+**K4 is the default.** Run `./setup.sh` and `./start.sh` from the GitHub recipe. No profile flags are required.
+
 A single-GB10 coding and vision build for ALDRISE V8.1. This release candidate uses an NVFP4 base, OSAQ10 experts, the matching packed QTIP sidecar, FP8 KV, keep-out 4 and eight slots. The Swift and Spellbreaker edits change 130 projections across the model and can change refusal behavior. Review outputs before using generated code.
 
-[Installer on GitHub](https://github.com/Blackwellboy/qwen4-the-italian-job-release) · [Complete model on Hugging Face](https://huggingface.co/BlackwellBoy/Qwen4-35B-A3B-The-Italian-Job)
+[Install K4 on a DGX Spark · GitHub recipe](https://github.com/Blackwellboy/qwen4-the-italian-job-release#install) · [Complete model on Hugging Face](https://huggingface.co/BlackwellBoy/Qwen4-35B-A3B-The-Italian-Job)
 
 ## Single-Spark measurements
 
@@ -25,10 +27,8 @@ The two repeat launches used a 2,000 MHz clock cap. Agent, long-context, vision 
 
 Use an idle DGX Spark with Linux ARM64, CUDA 13 including nvcc, NVIDIA Container Toolkit, Docker GPU access, Git, curl, iproute2, Bash, coreutils, make, g++, Python 3.11+ and venv. Allow an estimated 200 GB free on local SSD including Docker storage. Keep the checkout path free of spaces, colons and commas. The service needs at least 89 GiB of available RAM at launch.
 
-Sign into GitHub with an account that can read the repository. For a private checkout, use GitHub CLI with `gh auth login` and `gh auth setup-git`. Use your own credentials.
-
 ```bash
-git clone --branch v8.1-k4-rc1 https://github.com/Blackwellboy/qwen4-the-italian-job-release.git
+git clone https://github.com/Blackwellboy/qwen4-the-italian-job-release.git
 cd qwen4-the-italian-job-release
 python3 -m venv .venv
 source .venv/bin/activate
@@ -38,14 +38,13 @@ python -m pip install -U huggingface_hub
 
 Choose **one** setup method. Both fetch pinned public ALDRISE sidecars, compile the engine on the Spark, pull the pinned Docker image and verify the same model hashes. Expect approximately 100 GB of downloads. Keep the data directory in place.
 
-**With Hugging Face model access**, download the assembled checkpoint directly.
+**Recommended** · Download the complete edited checkpoint from Hugging Face. No login is required.
 
 ```bash
-hf auth login
 ./setup.sh
 ```
 
-**With GitHub access only**, use GitHub CLI to download the signed-in account's release assets and reconstruct the same checkpoint locally from the public base. No private Hugging Face access is needed. Allow time for a second local copy of the base. Only use this option on a fresh checkout.
+**Alternative** · If you prefer to assemble the model locally, install GitHub CLI and run `gh auth login` first. The installer downloads the release assets and applies them to the public RadixArk base. Allow space for a second local copy. Use a fresh checkout.
 
 ```bash
 ./setup.sh --github
@@ -69,7 +68,7 @@ Stop after requests finish with `./stop.sh`. Weights remain on disk. The scripts
 
 ## Troubleshooting
 
-- A repository access error usually means the signed-in account lacks access. If only the private model is unavailable, use the GitHub setup on a fresh checkout.
+- If the model download is interrupted, rerun the same setup command to resume. The alternative method still downloads the public base and ALDRISE files from Hugging Face.
 - For a checksum or Docker fingerprint failure, check the file or image revision before retrying. Keep verification enabled.
 - If the build stops during reconstruction, preserve `data/edited.building` under an unused backup name before retrying.
 - For vision startup failures, check available memory and `data/launch.*`. A different prefill setting previously ran out of memory during vision preload.
@@ -82,4 +81,4 @@ Stop after requests finish with `./stop.sh`. Weights remain on disk. The scripts
 - [ALDRISE V8.1](https://github.com/Aldrise/aldrise-qwen4-spark/tree/82d8055f39a10f7545d8c25469568cdf088e92dc) and [ALDRISE runtime files](https://huggingface.co/ALDRISE/Qwen4-35B-A3B-ALDRISE-SM121/tree/c3ec3195aad055550da53d7508ea34936b79fd0b)
 - [vLLM runtime image](https://hub.docker.com/r/vllm/vllm-openai) pinned by digest
 
-Private evaluation copy. Please keep access limited to invited testers. Upstream licenses and permissions remain in effect. The base model card identifies Apache 2.0. This release modifies the base and adds a custom dense sidecar. No new license for third-party assets is implied.
+Upstream licenses and permissions remain in effect. The base model card identifies Apache 2.0. This release modifies the base and adds a custom dense sidecar. No new license for third-party assets is implied.
