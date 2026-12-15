@@ -1,3 +1,5 @@
+![Blackwellboy · The Italian Job V8.1 K4 · Qwen4-35B-A3B on DGX Spark](./assets/italian-job.png)
+
 # The Italian Job · V8.1 K4
 
 **Qwen4-35B-A3B · Swift + Spellbreaker · one NVIDIA DGX Spark**
